@@ -1,0 +1,295 @@
+:root {
+  /* Theme tokens */
+  --container-width: 1100px;
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space: 1rem;
+  --space-lg: 2rem;
+  --radius: 10px;
+
+  --bg: #f4f7fb; /* page background (soft white-blue) */
+  --surface: #ffffff; /* main surfaces */
+  --card-bg: #ffffff; /* card surfaces */
+  --bg-elevated: #f8fbff; /* subtle elevated background */
+  --glass: rgba(255,255,255,0.6);
+  --muted: #64748b; /* subdued labels */
+  --text: #0b1220; /* primary text */
+  --primary: #2563eb; /* blue accent */
+  --sidebar-width: clamp(200px, 18vw, 260px);
+  --primary-600: #1f46b3; /* slightly richer */
+  --primary-700: #17337d; /* deeper for focus */
+  --success: #10b981;
+  --danger: #ef4444;
+  --shadow: 0 10px 30px rgba(16,24,40,0.06); /* lighter, warmer shadow */
+  --shadow-deep: 0 20px 48px rgba(16,24,40,0.08);
+  --focus-ring: rgba(37,99,235,0.18);
+  --border: rgba(15,23,42,0.06);
+  --panel-bg: linear-gradient(180deg, rgba(255,255,255,0.65), rgba(255,255,255,0.5));
+  --on-primary: #ffffff; /* text color on primary buttons */
+
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  font-weight: 400;
+  line-height: 1.5;
+
+  color-scheme: light;
+  color: var(--text);
+  background-color: var(--bg);
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  font-weight: 500;
+  color: #646cff;
+  text-decoration: inherit;
+}
+a:hover {
+  color: #535bf2;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* App container utility */
+.app {
+  max-width: min(var(--container-width), 96%);
+  margin: 0 auto;
+  padding: clamp(1rem, 2.5vw, var(--space-lg));
+}
+
+/* Micro animations */
+.float {
+  animation: floatY 4s ease-in-out infinite;
+}
+
+@keyframes floatY {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+  100% { transform: translateY(0); }
+}
+
+.pulse {
+  animation: pulseS 1.8s ease-in-out infinite;
+}
+
+@keyframes pulseS {
+  0% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.03); opacity: 0.95; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+h1 {
+  font-size: 3.2em;
+  line-height: 1.1;
+}
+
+button {
+  border-radius: var(--radius);
+  border: 1px solid transparent;
+  padding: 0.6em 1rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  font-family: inherit;
+  background-color: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  transition: box-shadow 0.18s ease, transform 0.12s ease, background-color 0.12s ease;
+  box-shadow: var(--shadow);
+}
+button:hover {
+  transform: translateY(-1px);
+}
+button:focus,
+button:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 6px var(--focus-ring);
+}
+
+/* Primary button */
+.btn-primary,
+button.primary {
+  background: linear-gradient(180deg, var(--primary), var(--primary-600));
+  color: white;
+  border: none;
+}
+
+.btn-secondary {
+  background: transparent;
+  border: 1px solid var(--border);
+}
+
+/* Panels/cards consistent look */
+.panel,
+.card {
+  background: var(--surface);
+  background-image: none;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+
+input, select, textarea {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  padding: 0.5rem 0.65rem;
+  border-radius: 8px;
+}
+
+input:focus, select:focus, textarea:focus {
+  box-shadow: 0 0 0 6px var(--focus-ring);
+  outline: none;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    color: #213547;
+    background-color: #ffffff;
+  }
+  a:hover {
+    color: #747bff;
+  }
+  button {
+    background-color: #f9f9f9;
+  }
+}
+
+/* Per-page accent overrides — each page gets a distinct primary color */
+.admin-dashboard {
+  --primary: #6d28d9; /* violet */
+  --primary-600: #5b21b6;
+  --primary-700: #4c1d9f;
+}
+
+.student-dashboard {
+  --primary: #059669; /* emerald */
+  --primary-600: #047857;
+  --primary-700: #065f46;
+}
+
+.role-selector-container {
+  --primary: #06b6d4; /* cyan */
+  --primary-600: #0891b2;
+  --primary-700: #075985;
+}
+
+.student-form-container {
+  --primary: #f59e0b; /* amber */
+  --primary-600: #d97706;
+  --primary-700: #b45309;
+}
+
+.admin-form-container {
+  --primary: #fb7185; /* rose */
+  --primary-600: #f43f5e;
+  --primary-700: #e11d48;
+}
+
+.forgot-password-container {
+  --primary: #3b82f6; /* sky */
+  --primary-600: #2563eb;
+  --primary-700: #1e40af;
+}
+
+.students-container {
+  --primary: #f97316; /* orange */
+  --primary-600: #ea580c;
+  --primary-700: #c2410c;
+}
+
+.captcha-container {
+  --primary: #84cc16; /* lime */
+  --primary-600: #65a30d;
+  --primary-700: #4d7c0f;
+}
+
+.saved-wishlist-container {
+  --primary: #0ea5a4; /* teal */
+  --primary-600: #059669;
+  --primary-700: #047857;
+}
+
+/* Dark theme - toggled by adding `theme-dark` class to <html> (documentElement) */
+.theme-dark {
+  color-scheme: dark;
+  --bg: #0b1220;
+  --surface: #0f1724;
+  --card-bg: #0b1220;
+  --bg-elevated: #0b1220;
+  --glass: rgba(255,255,255,0.04);
+  --muted: #93a3b8;
+  --text: #e6eef8;
+  --primary: #3b82f6;
+  --primary-600: #2563eb;
+  --primary-700: #1e40af;
+  --success: #34d399;
+  --danger: #fb7185;
+  --shadow: 0 8px 20px rgba(2,6,23,0.6);
+  --shadow-deep: 0 18px 40px rgba(2,6,23,0.7);
+  --focus-ring: rgba(59,130,246,0.18);
+  --border: rgba(255,255,255,0.04);
+  --panel-bg: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  --on-primary: #071033;
+}
+
+/* Smooth theme transitions */
+html, body, .app, .panel, .card {
+  transition: background-color 200ms ease, color 200ms ease, box-shadow 180ms ease, border-color 160ms ease;
+}
+
+/* Broad dark-mode overrides to catch any remaining hard-coded light colors
+   These use !important so legacy component styles that set `background: white`
+   will still switch when `theme-dark` is present on <html>. */
+.theme-dark body,
+.theme-dark .app,
+.theme-dark .panel,
+.theme-dark .card,
+.theme-dark .admin-dashboard,
+.theme-dark .dashboard-sidebar,
+.theme-dark .dashboard-header,
+.theme-dark .topic-card,
+.theme-dark .stat-card,
+.theme-dark .recent-section,
+.theme-dark .users-table-container,
+.theme-dark .modal-content,
+.theme-dark .captcha-card,
+.theme-dark .captcha-card *,
+.theme-dark .captcha-visual,
+.theme-dark .captcha-canvas,
+.theme-dark input,
+.theme-dark select,
+.theme-dark textarea,
+.theme-dark .panel,
+.theme-dark .card,
+.theme-dark .topic-card:hover,
+.theme-dark .users-table tbody tr:hover {
+  background: var(--surface) !important;
+  color: var(--text) !important;
+  border-color: var(--border) !important;
+  box-shadow: var(--shadow) !important;
+}
+
+.theme-dark .users-table thead {
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)) !important;
+}
+
+.theme-dark .btn-delete:hover,
+.theme-dark .btn-add:hover,
+.theme-dark .btn-edit:hover,
+.theme-dark .btn-verify:hover {
+  box-shadow: var(--shadow-deep) !important;
+}
+
+.theme-dark a { color: var(--primary) !important; }
+.theme-dark .nav-link.active { color: var(--on-primary) !important; }
+
+
+

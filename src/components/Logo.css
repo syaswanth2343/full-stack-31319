@@ -1,0 +1,76 @@
+:root {
+  --logo-small-size: 32px;
+  --logo-medium-size: 56px;
+  --logo-large-height: 120px;
+  --logo-large-width: auto;
+}
+
+.logo-container {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.logo-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  will-change: transform, filter;
+  transition: transform 220ms ease, box-shadow 220ms ease;
+}
+
+.logo-img {
+  height: 100%;
+  width: auto;
+  max-width: 100%;
+  display: block;
+  object-fit: contain;
+}
+
+/* Size variants */
+.logo-small .logo-mark {
+  width: var(--logo-small-size);
+  height: var(--logo-small-size);
+}
+
+.logo-medium .logo-mark {
+  width: var(--logo-medium-size);
+  height: var(--logo-medium-size);
+}
+
+.logo-large .logo-mark {
+  width: var(--logo-large-width);
+  height: var(--logo-large-height);
+}
+
+.logo-xlarge .logo-mark {
+  width: 160px;
+  height: 96px;
+}
+
+/* Header-specific overrides: keep header logos visually smaller */
+.header .logo-container.logo-small .logo-mark,
+.header .logo-container.logo-medium .logo-mark {
+  height: 48px;
+  width: auto;
+}
+
+.header .logo-container.logo-large .logo-mark {
+  height: 72px;
+  width: auto;
+  max-width: 480px;
+}
+
+/* Responsive tweak for very small screens */
+@media (max-width: 640px) {
+  .logo-large .logo-mark {
+    height: 48px;
+  }
+}
+
+/* hover micro animation */
+.logo-container:hover .logo-mark {
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: var(--shadow-deep);
+}
